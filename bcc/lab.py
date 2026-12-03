@@ -20,12 +20,13 @@ class LabResult:
 def tamper_latest_block(chain: Blockchain, field: str = "data") -> LabResult:
     """Tamper with a deep copy only; the user's real chain is never modified."""
     original_valid = chain.validate()[0]
+    original_snapshot = chain.to_dict()
     experiment_chain = deepcopy(chain)
     if len(experiment_chain.blocks) < 2:
         return LabResult(
             "No mined block available", original_valid,
             "Mine at least one block before starting this experiment.",
-            original_valid, chain.to_dict() == experiment_chain.to_dict(), experiment_chain,
+            original_valid, verify_original_unchanged(original_snapshot, chain), experiment_chain,
         )
     block = experiment_chain.blocks[-1]
     if field == "data":
@@ -39,14 +40,9 @@ def tamper_latest_block(chain: Blockchain, field: str = "data") -> LabResult:
     valid, message = experiment_chain.validate()
     return LabResult(
         f"Changed latest block field: {field}", valid, message,
-        original_valid, chain.to_dict() == _chain_without_pending_difference(experiment_chain, chain),
+        original_valid, verify_original_unchanged(original_snapshot, chain),
         experiment_chain,
     )
-
-
-def _chain_without_pending_difference(copy_chain: Blockchain, original: Blockchain) -> bool:
-    # Compare only the actual source chain; pending queue and all blocks must match.
-    return copy_chain.to_dict() == original.to_dict()
 
 
 def verify_original_unchanged(before: dict, chain: Blockchain) -> bool:
