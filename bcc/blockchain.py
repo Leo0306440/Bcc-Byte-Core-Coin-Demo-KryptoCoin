@@ -138,8 +138,8 @@ class Blockchain:
         """Mine queued transfers and a fixed demo reward into one block."""
         if not self._valid_address(miner_address):
             raise ValueError("miner must be a valid BCC demo address")
-        if isinstance(reward, bool) or not isinstance(reward, int) or reward <= 0:
-            raise ValueError("reward must be a positive whole number")
+        if reward != DEMO_MINING_REWARD:
+            raise ValueError(f"the local demo reward is fixed at {DEMO_MINING_REWARD}")
         transactions = [tx.to_dict() for tx in self.pending_transactions]
         block = self.mine_block({
             "type": "transaction_block",
