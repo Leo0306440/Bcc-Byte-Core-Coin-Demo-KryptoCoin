@@ -1,6 +1,6 @@
 # BCC development roadmap
 
-## Milestone 1 – Blockchain foundation (current)
+## Milestone 1 – Blockchain foundation (implemented)
 
 - [x] Python package structure
 - [x] SHA-256 block hashing
@@ -9,16 +9,20 @@
 - [x] Proof-of-work nonce search
 - [x] Chain validation
 - [x] Tampering detection tests
-- [ ] Windows test run by project owner
+- [x] Windows test run by project owner
 - [ ] Linux test run by a Linux tester or CI runner
 
-## Milestone 2 – Transactions and demo wallets
+## Milestone 2 – Local demo transactions and wallets (implemented prototype)
 
-- [ ] Transaction data model
-- [ ] Transaction validation
-- [ ] Pending transaction queue
-- [ ] Demo wallet identities
-- [ ] Clear distinction between demo balances and real money
+- [x] Random demo wallet addresses (no private keys or seed phrases)
+- [x] Transaction data model and transaction identifiers
+- [x] Pending transaction queue
+- [x] Whole-number transfer validation
+- [x] Confirmed and available demo balances
+- [x] Fixed 50 BCC demonstration mining reward
+- [x] Ledger validation and overspending checks
+- [ ] Persistent wallet/chain storage (local files only, planned)
+- [ ] Optional educational signature experiment, clearly marked insecure and separate from normal demo transfers
 
 ## Milestone 3 – Mining
 
