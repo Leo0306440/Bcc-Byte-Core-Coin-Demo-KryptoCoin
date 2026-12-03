@@ -1,32 +1,50 @@
-"""Command-line entry point for the first BCC milestone."""
-
+"""Command-line entry point for the local BCC learning demo."""
 from __future__ import annotations
 
 import argparse
 import json
 
-from .blockchain import Blockchain
+from .blockchain import Blockchain, DEMO_MINING_REWARD
 
 
 def run_demo() -> int:
     chain = Blockchain(difficulty=3)
+    alice = chain.create_wallet()
+    bob = chain.create_wallet()
+    miner = chain.create_wallet()
 
-    print("BCC – ByteCore Coin | local blockchain demo")
-    print("Mining two demonstration blocks ...")
+    print("BCC – ByteCore Coin | LOCAL EDUCATIONAL DEMO")
+    print("No real currency, keys, network or monetary value is involved.\n")
+    print("Demo wallet addresses:")
+    print(f"  Alice: {alice.address}")
+    print(f"  Bob:   {bob.address}")
+    print(f"  Miner: {miner.address}")
 
-    first = chain.mine_block(
-        {"type": "demo", "note": "First BCC demonstration block"}
-    )
-    second = chain.mine_block(
-        {"type": "demo", "note": "Second BCC demonstration block"}
-    )
+    print("\nMining the first demo reward ...")
+    first = chain.mine_pending_transactions(miner.address)
+    print(f"  Block #{first.index}: {first.hash}")
+    print(f"  Miner demo balance: {chain.get_balance(miner.address)} BCC")
 
-    print(f"Block #{first.index}: {first.hash} (nonce={first.nonce})")
-    print(f"Block #{second.index}: {second.hash} (nonce={second.nonce})")
+    print("\nCreating a demo transfer: Miner -> Alice, 12 BCC")
+    tx = chain.submit_transaction(miner.address, alice.address, 12)
+    print(f"  Transaction ID: {tx.transaction_id}")
+    print(f"  Pending transfers: {len(chain.pending_transactions)}")
+    print(f"  Miner confirmed balance: {chain.get_balance(miner.address)} BCC")
+    print(f"  Miner available balance: {chain.get_available_balance(miner.address)} BCC")
+
+    print("\nMining the transfer and another demo reward ...")
+    second = chain.mine_pending_transactions(miner.address)
+    print(f"  Block #{second.index}: {second.hash}")
+    print(f"  Fixed demo mining reward: {DEMO_MINING_REWARD} BCC")
+
+    print("\nDemo balances (confirmed):")
+    print(f"  Alice: {chain.get_balance(alice.address)} BCC")
+    print(f"  Bob:   {chain.get_balance(bob.address)} BCC")
+    print(f"  Miner: {chain.get_balance(miner.address)} BCC")
 
     valid, message = chain.validate()
     print(f"\nValidation: {'OK' if valid else 'FAILED'} – {message}")
-    print("\nFull chain:")
+    print("\nFull local chain:")
     print(json.dumps(chain.to_dict(), indent=2, ensure_ascii=False))
     return 0 if valid else 1
 
@@ -39,10 +57,9 @@ def main() -> int:
     parser.add_argument(
         "command",
         choices=("demo",),
-        help="run the first local blockchain demonstration",
+        help="run the local wallets, transactions and mining demonstration",
     )
     args = parser.parse_args()
-
     if args.command == "demo":
         return run_demo()
     return 0
