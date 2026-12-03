@@ -270,7 +270,10 @@ class BCCApplication(tk.Tk):
         style.map("TButton", background=[("active", "#24415e"), ("disabled", "#1a2636")], foreground=[("disabled", MUTED)])
         style.configure("Accent.TButton", background="#075985", foreground="#ffffff")
         style.map("Accent.TButton", background=[("active", "#0369a1")])
-        style.configure("TEntry", fieldbackground=PANEL_ALT, foreground=TEXT, insertcolor=TEXT, bordercolor=BORDER)
+        style.configure("TEntry", fieldbackground="#f8fafc", foreground="#0b1220", insertcolor="#0b1220", bordercolor=BORDER)
+        style.map("TEntry", fieldbackground=[("disabled", "#dbe4ee"), ("readonly", "#e2e8f0")], foreground=[("disabled", "#334155")])
+        style.configure("TSpinbox", fieldbackground="#f8fafc", foreground="#0b1220", insertcolor="#0b1220", arrowcolor="#0b1220", bordercolor=BORDER)
+        style.map("TSpinbox", fieldbackground=[("readonly", "#f8fafc"), ("disabled", "#dbe4ee")], foreground=[("readonly", "#0b1220"), ("disabled", "#334155")])
         style.configure("TCombobox", fieldbackground=PANEL_ALT, background=PANEL_ALT, foreground=TEXT, arrowcolor=TEXT)
         style.map("TCombobox", fieldbackground=[("readonly", PANEL_ALT)], foreground=[("readonly", TEXT)])
         style.configure("TNotebook", background=BG, borderwidth=0, tabmargins=(2, 4, 2, 0))
@@ -391,15 +394,18 @@ class BCCApplication(tk.Tk):
         self.miner_combo.grid(row=0, column=1, sticky="ew", padx=7, pady=7)
         self.difficulty_var = tk.IntVar(value=self.chain.difficulty)
         self._grid_label(control, self.t("diff"), 1)
-        self.difficulty_spin = ttk.Spinbox(control, from_=1, to=MAX_DIFFICULTY, textvariable=self.difficulty_var, width=8)
+        self.difficulty_spin = tk.Spinbox(control, from_=1, to=MAX_DIFFICULTY, textvariable=self.difficulty_var, width=9, bg="#f8fafc", fg="#0b1220", insertbackground="#0b1220", selectbackground="#2563eb", selectforeground="#ffffff", relief="solid", bd=1, font=("Segoe UI", 11))
         self.difficulty_spin.grid(row=1, column=1, sticky="w", padx=7, pady=7)
         self.blocks_per_job_var = tk.IntVar(value=1)
         self._grid_label(control, self.t("block_count"), 2)
-        ttk.Spinbox(control, from_=1, to=10, textvariable=self.blocks_per_job_var, width=8).grid(row=2, column=1, sticky="w", padx=7, pady=7)
+        self.blocks_spin = tk.Spinbox(control, from_=1, to=10, textvariable=self.blocks_per_job_var, width=9, bg="#f8fafc", fg="#0b1220", insertbackground="#0b1220", selectbackground="#2563eb", selectforeground="#ffffff", relief="solid", bd=1, font=("Segoe UI", 11))
+        self.blocks_spin.grid(row=2, column=1, sticky="w", padx=7, pady=7)
         self.include_pending_var = tk.BooleanVar(value=True)
         ttk.Checkbutton(control, text=self.t("include_pending"), variable=self.include_pending_var).grid(row=3, column=1, sticky="w", padx=7, pady=7)
-        ttk.Label(control, text=self.t("reward_info"), style="Muted.TLabel").grid(row=4, column=1, sticky="w", padx=7, pady=5)
-        buttons = ttk.Frame(control); buttons.grid(row=5, column=1, sticky="w", padx=7, pady=10)
+        self.auto_mining_var = tk.BooleanVar(value=True)
+        ttk.Checkbutton(control, text=("Automatisch weiter minen, bis du stoppst" if self.lang == "de" else "Keep mining automatically until you stop"), variable=self.auto_mining_var).grid(row=4, column=1, sticky="w", padx=7, pady=7)
+        ttk.Label(control, text=self.t("reward_info"), style="Muted.TLabel").grid(row=5, column=1, sticky="w", padx=7, pady=5)
+        buttons = ttk.Frame(control); buttons.grid(row=6, column=1, sticky="w", padx=7, pady=10)
         self.mine_button = ttk.Button(buttons, text=self.t("start_mining"), style="Accent.TButton", command=self.mine)
         self.mine_button.pack(side="left", padx=(0, 8))
         self.stop_button = ttk.Button(buttons, text=self.t("stop_mining"), command=self.stop_mining, state="disabled")
@@ -489,22 +495,29 @@ class BCCApplication(tk.Tk):
     def _build_events(self):
         tab = self.tabs["events"]
         self._heading(tab, self.t("events_title"), self.t("events_sub"))
-        self.event_text = tk.Text(tab, wrap="word", bg=PANEL_ALT, fg=TEXT, insertbackground=TEXT, relief="flat", padx=12, pady=10, font=("Consolas", 9), height=24)
-        self.event_text.pack(fill="both", expand=True)
+        self.activity_tree = ttk.Treeview(tab, columns=("time", "category", "details"), show="headings", height=22)
+        self.activity_tree.heading("time", text="Zeit" if self.lang == "de" else "Time")
+        self.activity_tree.heading("category", text="Kategorie" if self.lang == "de" else "Category")
+        self.activity_tree.heading("details", text="Aktivität / Details" if self.lang == "de" else "Activity / details")
+        self.activity_tree.column("time", width=100, anchor="center")
+        self.activity_tree.column("category", width=170, anchor="w")
+        self.activity_tree.column("details", width=950, anchor="w")
+        self.activity_tree.pack(fill="both", expand=True)
         ttk.Button(tab, text=self.t("clear"), command=self.clear_events).pack(anchor="e", pady=(8, 0))
         for line in self.event_messages:
-            self.event_text.insert("end", line + "\n")
+            self.activity_tree.insert("", "end", values=tuple(line.split(" | ", 2)) if " | " in line else ("", "Info", line))
 
-    def log_event(self, message):
-        line = f"[{time.strftime('%H:%M:%S')}] {message}"
+    def log_event(self, message, category="Info"):
+        timestamp = time.strftime("%H:%M:%S")
+        line = f"{timestamp} | {category} | {message}"
         self.event_messages.append(line)
-        if hasattr(self, "event_text"):
-            self.event_text.insert("end", line + "\n")
-            self.event_text.see("end")
+        if hasattr(self, "activity_tree"):
+            self.activity_tree.insert("", "end", values=(timestamp, category, message))
+            self.activity_tree.yview_moveto(1.0)
 
     def clear_events(self):
         self.event_messages.clear()
-        self.event_text.delete("1.0", "end")
+        self.activity_tree.delete(*self.activity_tree.get_children())
 
     def _save(self):
         save_state(SAVE_PATH, self.chain, self.wallets)
@@ -563,46 +576,60 @@ class BCCApplication(tk.Tk):
         self.chain.difficulty = difficulty
         working_chain = deepcopy(self.chain)
         include_pending = self.include_pending_var.get()
+        continuous = self.auto_mining_var.get()
         self.stop_event.clear()
         self.mining_active = True
         self.mine_button.configure(state="disabled")
         self.stop_button.configure(state="normal")
         self.mining_progress.start(12)
         self.mining_status.set(self.t("mining_running"))
-        self.log_event(f"{self.t('mining_started')} · difficulty={difficulty}, blocks={block_count}, pending={include_pending}")
+        self.log_event(f"Mining gestartet · Schwierigkeit={difficulty} · automatisch={continuous}", "Mining")
 
         def worker():
             total_attempts = 0
             started = time.perf_counter()
             mined = 0
-            last_block = None
             error = None
             try:
-                for number in range(block_count):
-                    if self.stop_event.is_set():
+                while not self.stop_event.is_set():
+                    for number in range(block_count):
+                        if self.stop_event.is_set():
+                            break
+                        pending_for_this_block = include_pending and mined == 0
+                        if pending_for_this_block:
+                            block = working_chain.mine_pending_transactions(address)
+                        else:
+                            block = working_chain.mine_block({
+                                "type": "transaction_block",
+                                "transactions": [],
+                                "reward": {"recipient": address, "amount": DEMO_MINING_REWARD},
+                            })
+                        attempts = block.nonce + 1
+                        total_attempts += attempts
+                        mined += 1
+                        self.after(0, self._mining_block_progress, deepcopy(working_chain), block.to_dict(), attempts, mined)
+                    if not continuous:
                         break
-                    if include_pending and number == 0:
-                        last_block = working_chain.mine_pending_transactions(address)
-                    else:
-                        last_block = working_chain.mine_block({
-                            "type": "transaction_block",
-                            "transactions": [],
-                            "reward": {"recipient": address, "amount": DEMO_MINING_REWARD},
-                        })
-                    total_attempts += last_block.nonce + 1
-                    mined += 1
             except Exception as exc:
                 error = exc
             elapsed = max(time.perf_counter() - started, 1e-9)
-            self.after(0, self._mining_finished, working_chain, last_block, total_attempts, mined, elapsed, error)
+            self.after(0, self._mining_finished, working_chain, total_attempts, mined, elapsed, error)
 
         threading.Thread(target=worker, name="BCC-CPU-Miner", daemon=True).start()
+
+    def _mining_block_progress(self, chain_snapshot, block_data, attempts, mined):
+        self.chain = chain_snapshot
+        self.log_event(f"Block #{block_data['index']} gefunden · {attempts:,} Hashes · Reward: {DEMO_MINING_REWARD} BCC an {block_data['data']['reward']['recipient']}", "Mining / Auszahlung")
+        for tx in block_data["data"].get("transactions", []):
+            self.log_event(f"Transaktion bestätigt · {tx['amount']} BCC · {tx['sender']} → {tx['recipient']} · ID {tx['transaction_id']}", "Transaktion")
+        self.refresh_all()
 
     def stop_mining(self):
         self.stop_event.set()
         self.mining_status.set(self.t("mining_stopped"))
+        self.log_event("Stop angefordert; aktueller Block wird noch fertig gemint.", "Mining")
 
-    def _mining_finished(self, working_chain, last_block, attempts, mined, elapsed, error):
+    def _mining_finished(self, working_chain, attempts, mined, elapsed, error):
         self.mining_active = False
         self.mining_progress.stop()
         self.mine_button.configure(state="normal")
@@ -610,7 +637,7 @@ class BCCApplication(tk.Tk):
         if error is not None:
             messagebox.showerror(self.t("mining_error"), str(error))
             self.mining_status.set(str(error))
-            self.log_event(f"{self.t('mining_error')}: {error}")
+            self.log_event(f"{self.t('mining_error')}: {error}", "Fehler")
             return
         if mined:
             self.chain = working_chain
@@ -618,11 +645,10 @@ class BCCApplication(tk.Tk):
             self.mining_stats["attempts"] += attempts
             self.mining_stats["seconds"] += elapsed
             self.mining_stats["last_seconds"] = elapsed
-            self.mining_stats["last_hash"] = last_block.hash
+            self.mining_stats["last_hash"] = self.chain.latest_block.hash
             rate = attempts / elapsed
-            stopped = self.stop_event.is_set() and mined < int(self.blocks_per_job_var.get())
             self.mining_status.set(
-                f"{self.t('mining_stopped') if stopped else self.t('mining_done')} "
+                f"{self.t('mining_stopped') if self.stop_event.is_set() else self.t('mining_done')} "
                 f"· {mined} blocks · {attempts:,} hashes · {elapsed:.2f} s · {rate:,.0f} H/s"
             )
             self._after_change(f"{mined} block(s) mined · {attempts:,} hashes · {rate:,.0f} H/s")
@@ -636,6 +662,7 @@ class BCCApplication(tk.Tk):
         try:
             amount = int(self.amount_var.get().strip())
             tx = self.chain.submit_transaction(self.sender_var.get(), self.recipient_var.get(), amount)
+            self.log_event(f"{tx.amount} BCC vorgemerkt · {tx.sender} → {tx.recipient} · ID {tx.transaction_id}", "Transaktion")
             self._after_change(f"{self.t('queue_tx')}: {tx.transaction_id}")
         except (ValueError, TypeError) as exc:
             messagebox.showerror(self.t("tx_error"), str(exc))
