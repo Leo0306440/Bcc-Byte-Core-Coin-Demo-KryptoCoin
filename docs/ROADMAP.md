@@ -21,7 +21,7 @@
 - [x] Confirmed and available demo balances
 - [x] Fixed 50 BCC demonstration mining reward
 - [x] Ledger validation and overspending checks
-- [ ] Persistent wallet/chain storage (local files only, planned)
+- [x] Persistent local JSON storage for wallets, chain and pending transfers
 - [ ] Optional educational signature experiment, clearly marked insecure and separate from normal demo transfers
 
 ## Milestone 3 – Mining
@@ -47,10 +47,15 @@
 - [ ] Chain synchronization
 - [ ] Fork detection and demonstration
 
-## Milestone 6 – Dashboard
+## Milestone 6 – First desktop application (implemented prototype)
 
-- [ ] Overview
-- [ ] Blockchain explorer
+- [x] Tkinter desktop window
+- [x] Overview dashboard
+- [x] Demo wallet management
+- [x] Queue demo transfers
+- [x] Trigger local demo mining and rewards
+- [x] Blockchain explorer with block details
+- [x] Local JSON save/load
 - [ ] Miner and pool statistics
 - [ ] System telemetry with permission
 - [ ] Event log
