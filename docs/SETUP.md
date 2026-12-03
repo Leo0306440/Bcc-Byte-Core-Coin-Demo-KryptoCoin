@@ -101,6 +101,8 @@ python3 -m bcc.cli gui
 
 Die Anwendung bietet eine deutsch- und englischsprachige Oberfläche (Sprachauswahl oben rechts), vertikal scrollbar bedienbare Registerkarten, Dashboard, Mining, Demo-Wallets, Transaktionen, Blockchain-Explorer, Ereignisprotokoll und ein Labor. Im Mining kannst du Miner-Wallet, Schwierigkeit, Anzahl der Blöcke pro Auftrag und das Einbeziehen wartender Transaktionen auswählen. Die feste Demo-Belohnung beträgt 50 BCC pro Block. Mining kann nach dem aktuellen Block gestoppt werden. Das Monitoring misst Hash-Versuche, Laufzeit und Hashrate für die aktuelle Sitzung. Im Labor kannst du Zielblock, Datenfeld, Nonce, Hash oder Schwierigkeit auswählen und einen Testwert eingeben. Experimente verändern ausschließlich eine temporäre Kopie; die gespeicherte Original-Chain bleibt unverändert. CPU-Mining ist implementiert; GPU- und Pool-Mining sind noch nicht verfügbar. Beim Schließen wird der lokale Demo-Stand gespeichert. Die JSON-Datei liegt im Benutzerverzeichnis unter `.bcc_bytecore_demo/bcc_demo_data.json`.
 
+**Update-Prüfung:** Beim Start prüft BCC im Hintergrund, ob auf GitHub eine neuere Programmversion verfügbar ist. Wenn ja, kannst du den Download und die Installation bestätigen oder ablehnen. Ohne Internet funktioniert BCC weiterhin lokal. Gespeicherte Demo-Blockchain und Wallet-Daten liegen außerhalb des Projektordners und werden vom Update nicht überschrieben. Programmdateien werden vor dem Ersetzen unter `.bcc_bytecore_demo/update_backups/` gesichert. Eigene Änderungen an Programmdateien können durch ein Update ersetzt werden.
+
 **Hinweis zu Linux:** Falls Tkinter fehlt, installiere das passende Systempaket, zum Beispiel `python3-tk` auf Debian/Ubuntu.
 
 ### 7. Kommandozeilen-Demo starten
