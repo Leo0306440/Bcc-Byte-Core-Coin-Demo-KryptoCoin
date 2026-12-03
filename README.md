@@ -2,7 +2,7 @@
 
 **BCC ist ein lokales Lern- und Demonstrationsprojekt rund um Blockchains und Mining.** Es ist keine echte Kryptowährung; die Demo-Coins haben keinen Geldwert.
 
-Die grafische Anwendung bietet ein Dashboard, Demo-Wallets, Transaktionen, Mining und einen Blockchain-Explorer. Die Daten werden lokal auf dem eigenen Rechner gespeichert. Geplant sind CPU-/GPU-Mining, Mining-Pools im lokalen Netzwerk und ein Experimentierlabor.
+Die grafische Anwendung bietet ein Dashboard, Mining-Monitoring, Demo-Wallets, Transaktionen, einen Blockchain-Explorer, ein Ereignisprotokoll und ein sicheres Labor für Experimente an temporären Blockchain-Kopien. Die Daten werden lokal auf dem eigenen Rechner gespeichert. Geplant sind CPU-/GPU-Mining, Mining-Pools im lokalen Netzwerk und ein Experimentierlabor.
 
 **Status:** Frühe Entwicklung. Blockchain-Grundlage, Demo-Wallets, Transaktionen, Mining-Belohnungen und eine erste Desktop-Oberfläche sind implementiert.
 
@@ -18,7 +18,7 @@ Die grafische Anwendung bietet ein Dashboard, Demo-Wallets, Transaktionen, Minin
 
 **BCC is a local educational and demonstration project about blockchains and mining.** It is not a real cryptocurrency; demo coins have no monetary value.
 
-The desktop application provides a dashboard, demo wallets, transactions, mining and a blockchain explorer. Data is stored locally on the user's computer. Planned features include CPU/GPU mining, mining pools on a local network and an experimentation lab.
+The desktop application provides a dashboard, mining monitoring, demo wallets, transactions, a blockchain explorer, an event log and a safe laboratory for experiments on temporary blockchain copies. Data is stored locally on the user's computer. Planned features include CPU/GPU mining, mining pools on a local network and an experimentation lab.
 
 **Status:** Early development. The blockchain foundation, demo wallets, transactions, mining rewards and a first desktop interface are implemented.
 
