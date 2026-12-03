@@ -99,7 +99,7 @@ Linux:
 python3 -m bcc.cli gui
 ```
 
-Die Anwendung bietet Dashboard, Demo-Wallets, Transaktionen, Mining und einen Blockchain-Explorer. Beim Schließen wird der lokale Demo-Stand gespeichert. Die JSON-Datei liegt im Benutzerverzeichnis unter `.bcc_bytecore_demo/bcc_demo_data.json`.
+Die Anwendung bietet Overview, Mining-Monitoring, Demo-Wallets, Transaktionen, Blockchain-Explorer, Event Log und ein Labor. Das Mining-Monitoring misst Hash-Versuche, Laufzeit und eine daraus berechnete Hashrate für die aktuelle Sitzung. Das Labor verändert ausschließlich eine temporäre Kopie der Blockchain; die gespeicherte Original-Chain bleibt unverändert. CPU-Mining ist implementiert; GPU- und Pool-Mining sind noch nicht verfügbar. Beim Schließen wird der lokale Demo-Stand gespeichert. Die JSON-Datei liegt im Benutzerverzeichnis unter `.bcc_bytecore_demo/bcc_demo_data.json`.
 
 **Hinweis zu Linux:** Falls Tkinter fehlt, installiere das passende Systempaket, zum Beispiel `python3-tk` auf Debian/Ubuntu.
 
@@ -250,7 +250,7 @@ Linux:
 python3 -m bcc.cli gui
 ```
 
-The application includes a dashboard, demo wallets, transactions, mining and a blockchain explorer. The local demo state is saved when the application closes. The JSON file is stored in the user home directory under `.bcc_bytecore_demo/bcc_demo_data.json`.
+The application includes an overview, mining monitor, demo wallets, transactions, blockchain explorer, event log and a laboratory. The mining monitor measures hash attempts, elapsed time and a calculated hashrate for the current session. Laboratory experiments modify only a temporary blockchain copy; the saved original chain remains unchanged. CPU mining is implemented; GPU and pool mining are not available yet. The local demo state is saved when the application closes. The JSON file is stored in the user home directory under `.bcc_bytecore_demo/bcc_demo_data.json`.
 
 **Linux note:** If Tkinter is missing, install the matching system package, for example `python3-tk` on Debian/Ubuntu.
 
