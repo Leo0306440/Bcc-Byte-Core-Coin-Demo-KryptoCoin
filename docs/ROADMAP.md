@@ -56,14 +56,17 @@
 - [x] Trigger local demo mining and rewards
 - [x] Blockchain explorer with block details
 - [x] Local JSON save/load
-- [ ] Miner and pool statistics
+- [x] CPU mining session statistics (hash attempts, elapsed time, estimated hashrate)
+- [ ] Pool statistics
 - [ ] System telemetry with permission
-- [ ] Event log
+- [x] Session event log
 - [ ] Exportable demo data
 
 ## Milestone 7 – Laboratory
 
-- [ ] Tamper with a disposable block copy
+- [x] Tamper with a disposable block copy (data, nonce, stored hash)
+- [x] Verify that the original saved chain remains unchanged
+- [ ] Tamper with transaction fields
 - [ ] Change transaction fields
 - [ ] Recalculate hashes and compare validation
 - [ ] Difficulty experiments
