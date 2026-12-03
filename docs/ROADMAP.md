@@ -1,0 +1,79 @@
+# BCC development roadmap
+
+## Milestone 1 – Blockchain foundation (current)
+
+- [x] Python package structure
+- [x] SHA-256 block hashing
+- [x] Genesis block
+- [x] Previous-hash links
+- [x] Proof-of-work nonce search
+- [x] Chain validation
+- [x] Tampering detection tests
+- [ ] Windows test run by project owner
+- [ ] Linux test run by a Linux tester or CI runner
+
+## Milestone 2 – Transactions and demo wallets
+
+- [ ] Transaction data model
+- [ ] Transaction validation
+- [ ] Pending transaction queue
+- [ ] Demo wallet identities
+- [ ] Clear distinction between demo balances and real money
+
+## Milestone 3 – Mining
+
+- [ ] CPU reference miner with measurable hash rate
+- [ ] Mining job and result interfaces
+- [ ] GPU backend selection and hardware compatibility tests
+- [ ] CPU/GPU result parity tests
+
+## Milestone 4 – Mining pool
+
+- [ ] Local pool service
+- [ ] Share validation
+- [ ] Multiple miners on one computer
+- [ ] Multiple miners over a local network
+- [ ] Demo payout threshold and transparent accounting
+
+## Milestone 5 – Nodes and persistence
+
+- [ ] SQLite storage
+- [ ] Local node API
+- [ ] Node discovery/configuration
+- [ ] Chain synchronization
+- [ ] Fork detection and demonstration
+
+## Milestone 6 – Dashboard
+
+- [ ] Overview
+- [ ] Blockchain explorer
+- [ ] Miner and pool statistics
+- [ ] System telemetry with permission
+- [ ] Event log
+- [ ] Exportable demo data
+
+## Milestone 7 – Laboratory
+
+- [ ] Tamper with a disposable block copy
+- [ ] Change transaction fields
+- [ ] Recalculate hashes and compare validation
+- [ ] Difficulty experiments
+- [ ] Invalid share injection
+- [ ] Pause/stop local miners
+- [ ] Simulated network partitions
+- [ ] Fork and chain selection experiments
+- [ ] Reset and replay experiments
+
+## Milestone 8 – Documentation and release
+
+- [ ] Windows setup guide
+- [ ] Linux setup guide
+- [ ] User guide
+- [ ] Mining and pool guide
+- [ ] Troubleshooting
+- [ ] Automated tests on Windows and Linux
+- [ ] Video presentation assets kept separate from user setup docs
+
+## Platform testing policy
+
+The project owner currently tests on Windows. Linux support will be developed and documented, but Linux instructions must be labeled unverified until tested on Linux or by an automated Linux CI runner.
