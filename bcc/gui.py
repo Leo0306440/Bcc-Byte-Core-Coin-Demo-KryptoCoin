@@ -620,9 +620,10 @@ class BCCApplication(tk.Tk):
         except (ValueError, IndexError, tk.TclError) as exc:
             messagebox.showerror("Laboratory", str(exc)); return
 
+        original_snapshot = self.chain.to_dict()
         valid, reason = experiment.validate()
         original_valid, original_reason = self.chain.validate()
-        original_unchanged = self.chain.to_dict() == self._original_snapshot
+        original_unchanged = self.chain.to_dict() == original_snapshot
         self.lab_chain = experiment
         self.lab_status.set(
             f"{self.t('experiment_valid') if valid else self.t('experiment_invalid')}\n"
