@@ -1,4 +1,4 @@
-"""Command-line entry point for the local BCC learning demo."""
+"""Command-line entry point for the local BCC learning application."""
 from __future__ import annotations
 
 import argparse
@@ -49,6 +49,17 @@ def run_demo() -> int:
     return 0 if valid else 1
 
 
+def run_gui() -> int:
+    try:
+        from .gui import main as gui_main
+        return gui_main()
+    except ImportError as exc:
+        print("Could not start the BCC desktop application.")
+        print("Check whether your Python installation includes Tkinter.")
+        print(f"Details: {exc}")
+        return 1
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(
         prog="bcc",
@@ -56,12 +67,14 @@ def main() -> int:
     )
     parser.add_argument(
         "command",
-        choices=("demo",),
-        help="run the local wallets, transactions and mining demonstration",
+        choices=("demo", "gui"),
+        help="run the command-line demo or open the desktop application",
     )
     args = parser.parse_args()
     if args.command == "demo":
         return run_demo()
+    if args.command == "gui":
+        return run_gui()
     return 0
 
 
