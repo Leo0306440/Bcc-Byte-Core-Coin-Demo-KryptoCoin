@@ -12,6 +12,7 @@ from tkinter import messagebox, ttk
 from .blockchain import Blockchain, DEMO_MINING_REWARD, MAX_DIFFICULTY
 from .storage import load_state, save_state
 from .wallet import Wallet
+from .updater import check_for_update, install_update
 
 APP_TITLE = "BCC – ByteCore Coin | Local Learning Lab"
 DATA_DIR = Path.home() / ".bcc_bytecore_demo"
@@ -75,6 +76,9 @@ TEXTS = {
 "close_mining":"Mining läuft noch. Warte, bis der aktuelle Block fertig ist.",
 "amount_error":"Der Betrag muss eine positive ganze Zahl sein.",
 "unknown":"Unbekannt", "last_result":"Letztes Ergebnis", "cpu_only":"Nur lokale CPU-Referenzimplementierung. Keine Verbindung zu einem echten Netzwerk.",
+"update_check":"Suche nach BCC-Updates auf GitHub …", "update_available":"Eine neue BCC-Version ({version}) ist verfügbar. Jetzt herunterladen und installieren? Deine lokalen Demo-Daten bleiben erhalten. Eigene Änderungen an Programmdateien können überschrieben werden.",
+"update_none":"BCC ist aktuell.", "update_done":"Update heruntergeladen. Bitte BCC schließen und erneut starten.",
+"update_error":"Update konnte nicht installiert werden: {error}",
 },
 "en": {
 "language":"Language", "dashboard":"Dashboard", "mining":"Mining", "wallets":"Wallets",
@@ -122,6 +126,9 @@ TEXTS = {
 "close_mining":"Mining is still running. Wait until the current block finishes.",
 "amount_error":"Amount must be a positive whole number.",
 "unknown":"Unknown", "last_result":"Last result", "cpu_only":"Local CPU reference implementation only. No connection to a real network.",
+"update_check":"Checking GitHub for BCC updates …", "update_available":"A new BCC version ({version}) is available. Download and install it now? Your local demo data will be preserved. Custom changes to program files may be overwritten.",
+"update_none":"BCC is up to date.", "update_done":"Update downloaded. Please close BCC and start it again.",
+"update_error":"Could not install update: {error}",
 }
 }
 
@@ -187,6 +194,44 @@ class BCCApplication(tk.Tk):
         self.refresh_all()
         self.log_event("BCC desktop application started in local demo mode")
         self.protocol("WM_DELETE_WINDOW", self._on_close)
+        self.after(1400, self._start_update_check)
+
+    def _start_update_check(self) -> None:
+        """Check GitHub in the background; BCC remains usable without internet."""
+        def worker():
+            try:
+                update = check_for_update()
+                self.after(0, self._show_update_result, update, None)
+            except Exception as exc:
+                self.after(0, self._show_update_result, None, str(exc))
+
+        threading.Thread(target=worker, name="BCC-Update-Check", daemon=True).start()
+
+    def _show_update_result(self, update, error) -> None:
+        if error or update is None:
+            return  # Offline or GitHub unavailable: never block local use.
+        if not update.get("available"):
+            return
+        version = update["version"]
+        prompt = self.t("update_available").format(version=version)
+        if not messagebox.askyesno("BCC Update", prompt):
+            return
+        self.status_var.set(self.t("update_check"))
+
+        def worker():
+            try:
+                install_update()
+                self.after(0, self._update_installed)
+            except Exception as exc:
+                self.after(0, lambda err=str(exc): messagebox.showerror(
+                    "BCC Update", self.t("update_error").format(error=err)
+                ))
+
+        threading.Thread(target=worker, name="BCC-Update-Installer", daemon=True).start()
+
+    def _update_installed(self) -> None:
+        messagebox.showinfo("BCC Update", self.t("update_done"))
+        self.status_var.set(self.t("update_done"))
 
     def t(self, key: str) -> str:
         return TEXTS[self.lang].get(key, key)
