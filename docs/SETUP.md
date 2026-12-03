@@ -99,7 +99,7 @@ Linux:
 python3 -m bcc.cli gui
 ```
 
-Die Anwendung bietet Overview, Mining-Monitoring, Demo-Wallets, Transaktionen, Blockchain-Explorer, Event Log und ein Labor. Das Mining-Monitoring misst Hash-Versuche, Laufzeit und eine daraus berechnete Hashrate für die aktuelle Sitzung. Das Labor verändert ausschließlich eine temporäre Kopie der Blockchain; die gespeicherte Original-Chain bleibt unverändert. CPU-Mining ist implementiert; GPU- und Pool-Mining sind noch nicht verfügbar. Beim Schließen wird der lokale Demo-Stand gespeichert. Die JSON-Datei liegt im Benutzerverzeichnis unter `.bcc_bytecore_demo/bcc_demo_data.json`.
+Die Anwendung bietet eine deutsch- und englischsprachige Oberfläche (Sprachauswahl oben rechts), vertikal scrollbar bedienbare Registerkarten, Dashboard, Mining, Demo-Wallets, Transaktionen, Blockchain-Explorer, Ereignisprotokoll und ein Labor. Im Mining kannst du Miner-Wallet, Schwierigkeit, Anzahl der Blöcke pro Auftrag und das Einbeziehen wartender Transaktionen auswählen. Die feste Demo-Belohnung beträgt 50 BCC pro Block. Mining kann nach dem aktuellen Block gestoppt werden. Das Monitoring misst Hash-Versuche, Laufzeit und Hashrate für die aktuelle Sitzung. Im Labor kannst du Zielblock, Datenfeld, Nonce, Hash oder Schwierigkeit auswählen und einen Testwert eingeben. Experimente verändern ausschließlich eine temporäre Kopie; die gespeicherte Original-Chain bleibt unverändert. CPU-Mining ist implementiert; GPU- und Pool-Mining sind noch nicht verfügbar. Beim Schließen wird der lokale Demo-Stand gespeichert. Die JSON-Datei liegt im Benutzerverzeichnis unter `.bcc_bytecore_demo/bcc_demo_data.json`.
 
 **Hinweis zu Linux:** Falls Tkinter fehlt, installiere das passende Systempaket, zum Beispiel `python3-tk` auf Debian/Ubuntu.
 
@@ -250,7 +250,7 @@ Linux:
 python3 -m bcc.cli gui
 ```
 
-The application includes an overview, mining monitor, demo wallets, transactions, blockchain explorer, event log and a laboratory. The mining monitor measures hash attempts, elapsed time and a calculated hashrate for the current session. Laboratory experiments modify only a temporary blockchain copy; the saved original chain remains unchanged. CPU mining is implemented; GPU and pool mining are not available yet. The local demo state is saved when the application closes. The JSON file is stored in the user home directory under `.bcc_bytecore_demo/bcc_demo_data.json`.
+The application includes a German/English language selector (top right), vertically scrollable tabs, dashboard, mining, demo wallets, transactions, blockchain explorer, event log and a laboratory. Mining settings let you choose the miner wallet, difficulty, number of blocks per job and whether pending transactions are included. The fixed demo reward is 50 BCC per block. Mining can be stopped after the current block. Monitoring measures hash attempts, elapsed time and hashrate for the current session. In the laboratory, choose a target block and modify data, nonce, hash or difficulty using your own test value. Experiments modify only a temporary copy; the saved original chain remains unchanged. CPU mining is implemented; GPU and pool mining are not available yet. The local demo state is saved when the application closes. The JSON file is stored in the user home directory under `.bcc_bytecore_demo/bcc_demo_data.json`.
 
 **Linux note:** If Tkinter is missing, install the matching system package, for example `python3-tk` on Debian/Ubuntu.
 
