@@ -5,6 +5,7 @@ from copy import deepcopy
 from pathlib import Path
 import json
 import time
+import threading
 import tkinter as tk
 from tkinter import messagebox, ttk
 
@@ -37,6 +38,7 @@ class BCCApplication(tk.Tk):
         self.chain = Blockchain(difficulty=3)
         self.wallets: list[Wallet] = []
         self.mining_stats = {"blocks": 0, "attempts": 0, "seconds": 0.0, "last_attempts": 0, "last_seconds": 0.0, "last_hash": "—"}
+        self.mining_active = False
         self.event_messages: list[str] = []
         self.lab_chain: Blockchain | None = None
         self.lab_original_snapshot: dict | None = None
@@ -306,6 +308,9 @@ class BCCApplication(tk.Tk):
             messagebox.showerror("Save failed", str(exc))
 
     def _on_close(self) -> None:
+        if self.mining_active:
+            messagebox.showinfo("Mining in progress", "Please wait until the current local mining job has finished before closing BCC.")
+            return
         try:
             self._save()
         except OSError as exc:
@@ -340,31 +345,42 @@ class BCCApplication(tk.Tk):
         if not address:
             messagebox.showinfo("Wallet required", "Create a demo wallet first and select it as miner.")
             return
+        self.mining_active = True
         self.mine_button.configure(state="disabled")
         self.mining_progress.start(12)
         self.mining_status.set("Mining in progress · searching for a valid nonce…")
-        self.update_idletasks()
+        self.log_event(f"Mining started · difficulty {self.chain.difficulty}")
         started = time.perf_counter()
-        try:
-            block = self.chain.mine_pending_transactions(address)
-            elapsed = max(time.perf_counter() - started, 1e-9)
-            attempts = block.nonce + 1
-            self.mining_stats["blocks"] += 1
-            self.mining_stats["attempts"] += attempts
-            self.mining_stats["seconds"] += elapsed
-            self.mining_stats["last_attempts"] = attempts
-            self.mining_stats["last_seconds"] = elapsed
-            self.mining_stats["last_hash"] = block.hash
-            rate = attempts / elapsed
-            self.mining_status.set(f"Block #{block.index} found · {attempts:,} hashes · {elapsed:.3f} s · {rate:,.0f} H/s")
-            self._after_change(f"Mined block #{block.index} · {attempts:,} hashes · {rate:,.0f} H/s · +{DEMO_MINING_REWARD} demo BCC")
-        except Exception as exc:
-            messagebox.showerror("Mining failed", str(exc))
-            self.mining_status.set(f"Mining failed · {exc}")
-        finally:
-            self.mining_progress.stop()
-            self.mine_button.configure(state="normal")
-            self.refresh_all()
+
+        def worker() -> None:
+            try:
+                block = self.chain.mine_pending_transactions(address)
+                elapsed = max(time.perf_counter() - started, 1e-9)
+                self.after(0, self._mining_finished, block, elapsed, None)
+            except Exception as exc:
+                self.after(0, self._mining_finished, None, 0.0, exc)
+
+        threading.Thread(target=worker, name="BCC-Local-Miner", daemon=True).start()
+
+    def _mining_finished(self, block, elapsed: float, error) -> None:
+        self.mining_active = False
+        self.mining_progress.stop()
+        self.mine_button.configure(state="normal")
+        if error is not None:
+            messagebox.showerror("Mining failed", str(error))
+            self.mining_status.set(f"Mining failed · {error}")
+            self.log_event(f"Mining failed · {error}")
+            return
+        attempts = block.nonce + 1
+        self.mining_stats["blocks"] += 1
+        self.mining_stats["attempts"] += attempts
+        self.mining_stats["seconds"] += elapsed
+        self.mining_stats["last_attempts"] = attempts
+        self.mining_stats["last_seconds"] = elapsed
+        self.mining_stats["last_hash"] = block.hash
+        rate = attempts / elapsed
+        self.mining_status.set(f"Block #{block.index} found · {attempts:,} hashes · {elapsed:.3f} s · {rate:,.0f} H/s")
+        self._after_change(f"Mined block #{block.index} · {attempts:,} hashes · {rate:,.0f} H/s · +{DEMO_MINING_REWARD} demo BCC")
 
     def send_transaction(self) -> None:
         try:
