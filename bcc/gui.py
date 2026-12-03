@@ -328,6 +328,9 @@ class BCCApplication(tk.Tk):
         self.refresh_all()
 
     def create_wallet(self) -> None:
+        if self.mining_active:
+            messagebox.showinfo("Mining in progress", "Wait for the current mining job to finish before changing the demo state.")
+            return
         wallet = self.chain.create_wallet()
         self.wallets.append(wallet)
         self._after_change(f"Created demo wallet {wallet.address}")
@@ -336,6 +339,9 @@ class BCCApplication(tk.Tk):
         self.difficulty_value.set(str(round(float(value))))
 
     def apply_difficulty(self) -> None:
+        if self.mining_active:
+            messagebox.showinfo("Mining in progress", "Wait for the current mining job to finish before changing difficulty.")
+            return
         value = round(float(self.difficulty_scale.get()))
         self.chain.difficulty = max(1, min(5, value))
         self._after_change(f"Mining difficulty set to {self.chain.difficulty} for future blocks")
@@ -383,6 +389,9 @@ class BCCApplication(tk.Tk):
         self._after_change(f"Mined block #{block.index} · {attempts:,} hashes · {rate:,.0f} H/s · +{DEMO_MINING_REWARD} demo BCC")
 
     def send_transaction(self) -> None:
+        if self.mining_active:
+            messagebox.showinfo("Mining in progress", "Wait for the current mining job to finish before queuing a transfer.")
+            return
         try:
             amount = int(self.amount_var.get().strip())
             tx = self.chain.submit_transaction(self.sender_var.get(), self.recipient_var.get(), amount)
