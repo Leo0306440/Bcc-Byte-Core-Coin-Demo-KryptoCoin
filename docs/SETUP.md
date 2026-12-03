@@ -1,0 +1,275 @@
+# Voraussetzungen und Einrichtung / Requirements and Setup
+
+Dieses Dokument erklärt, was du für BCC benötigst, wie du das Projekt herunterlädst, in einem Editor öffnest und startest.
+
+This document explains what you need for BCC, how to download the project, open it in an editor and run it.
+
+---
+
+## Deutsch
+
+### Voraussetzungen
+
+- Windows oder Linux
+- Python **3.10 oder neuer**
+- Ein Editor bzw. eine Entwicklungsumgebung, die Python ausführen kann. **Visual Studio Code wird empfohlen**, ist aber nicht zwingend erforderlich.
+- Für den aktuellen Blockchain-Kern sind keine zusätzlichen Python-Pakete nötig.
+
+### 1. Projekt herunterladen
+
+1. Öffne das [BCC-GitHub-Repository](https://github.com/Leo0306440/Bcc-Byte-Core-Coin-Demo-KryptoCoin).
+2. Klicke auf **Code** und anschließend auf **Download ZIP**.
+3. Entpacke die heruntergeladene ZIP-Datei, zum Beispiel über **Alle extrahieren…** unter Windows.
+4. Merke dir den Speicherort des entpackten Projektordners.
+
+Alternativ kannst du das Repository mit Git oder GitHub Desktop klonen.
+
+### 2. Python installieren
+
+Falls Python noch nicht installiert ist, lade es von [python.org](https://www.python.org/downloads/) herunter und installiere Python 3.10 oder neuer.
+
+Unter Windows kannst du beim Installer die Option zum Hinzufügen von Python zum PATH aktivieren, falls sie angeboten wird.
+
+Prüfe die Installation in einem Terminal:
+
+Windows:
+```powershell
+py -3 --version
+```
+
+Linux:
+```bash
+python3 --version
+```
+
+### 3. Visual Studio Code einrichten (empfohlen)
+
+1. Installiere [Visual Studio Code](https://code.visualstudio.com/).
+2. Starte VS Code.
+3. Öffne links den Bereich **Extensions / Erweiterungen**.
+4. Suche nach **Python** und installiere die Erweiterung von **Microsoft**.
+5. Falls VS Code nach einem Python-Interpreter fragt, wähle deine installierte Python-3-Version.
+
+Du kannst stattdessen auch einen anderen Editor oder eine IDE verwenden, sofern du dort ein Terminal öffnen und Python-Befehle ausführen kannst.
+
+### 4. Den richtigen Projektordner öffnen
+
+1. Wähle in VS Code **File → Open Folder… / Datei → Ordner öffnen…**.
+2. Wähle den entpackten BCC-Projektordner aus.
+3. Bestätige die Auswahl.
+4. Kontrolliere im Explorer links, dass die Ordner und Dateien `bcc`, `tests`, `docs` und `pyproject.toml` direkt sichtbar sind.
+
+Die Struktur sollte ungefähr so aussehen:
+
+```text
+Bcc-Byte-Core-Coin-Demo-KryptoCoin/
+├── bcc/
+│   ├── __init__.py
+│   ├── blockchain.py
+│   └── cli.py
+├── docs/
+├── tests/
+├── pyproject.toml
+└── README.md
+```
+
+**Wichtig:** Öffne genau den Ordner, in dem `bcc`, `tests` und `pyproject.toml` liegen. Öffne nicht nur den übergeordneten Ordner, den Unterordner `bcc` oder die ZIP-Datei selbst.
+
+### 5. Terminal im Projektordner öffnen
+
+Wähle in VS Code **Terminal → New Terminal / Terminal → Neues Terminal**.
+
+Unter Windows kannst du prüfen, ob du im richtigen Ordner bist:
+
+```powershell
+Get-ChildItem
+```
+
+In der Ausgabe müssen unter anderem `bcc`, `tests`, `docs` und `pyproject.toml` erscheinen. Falls nicht, öffne über **File → Open Folder…** den richtigen Projektordner und erstelle ein neues Terminal.
+
+### 6. BCC starten
+
+Windows (PowerShell):
+```powershell
+py -3 -m bcc.cli demo
+```
+
+Falls der Befehl `py` nicht verfügbar ist:
+```powershell
+python -m bcc.cli demo
+```
+
+Linux:
+```bash
+python3 -m bcc.cli demo
+```
+
+Die Demo sollte zwei Beispielblöcke minen und unter anderem Hashes, Nonces und das Ergebnis der Blockchain-Prüfung anzeigen.
+
+### 7. Tests ausführen
+
+Windows:
+```powershell
+py -3 -m unittest discover -s tests -v
+```
+
+Alternativ:
+```powershell
+python -m unittest discover -s tests -v
+```
+
+Linux:
+```bash
+python3 -m unittest discover -s tests -v
+```
+
+Die Tests sollten ohne Fehler mit `OK` enden. Führe die Befehle einzeln aus und warte jeweils, bis der vorherige Befehl abgeschlossen ist.
+
+### Fehlerbehebung
+
+**Fehler: `ModuleNotFoundError: No module named 'bcc'`**
+
+Das Terminal befindet sich wahrscheinlich nicht im Projekt-Hauptordner. Prüfe mit `Get-ChildItem`, ob `bcc`, `tests` und `pyproject.toml` sichtbar sind. Falls nicht, öffne in VS Code den entpackten Projektordner, der diese Elemente enthält, und starte ein neues Terminal.
+
+**Fehler: `ImportError: Start directory is not importable: 'tests'`**
+
+Der Ordner `tests` wird vom aktuellen Arbeitsverzeichnis aus nicht gefunden. Öffne den richtigen Projekt-Hauptordner (siehe Abschnitt 4) und wiederhole den Testbefehl.
+
+**Fehler: `py` wird nicht erkannt**
+
+Verwende unter Windows stattdessen `python`. Wenn auch das nicht funktioniert, installiere Python von [python.org](https://www.python.org/downloads/) und starte VS Code anschließend neu.
+
+---
+
+## English
+
+### Requirements
+
+- Windows or Linux
+- Python **3.10 or newer**
+- An editor or development environment capable of running Python. **Visual Studio Code is recommended**, but not required.
+- The current blockchain core does not require additional Python packages.
+
+### 1. Download the project
+
+1. Open the [BCC GitHub repository](https://github.com/Leo0306440/Bcc-Byte-Core-Coin-Demo-KryptoCoin).
+2. Click **Code**, then select **Download ZIP**.
+3. Extract the downloaded ZIP archive (on Windows, use **Extract All**).
+4. Remember the location of the extracted project folder.
+
+Alternatively, clone the repository using Git or GitHub Desktop.
+
+### 2. Install Python
+
+If Python is not installed, download Python 3.10 or newer from [python.org](https://www.python.org/downloads/).
+
+On Windows, enable the option to add Python to PATH if the installer offers it.
+
+Check the installation in a terminal:
+
+Windows:
+```powershell
+py -3 --version
+```
+
+Linux:
+```bash
+python3 --version
+```
+
+### 3. Set up Visual Studio Code (recommended)
+
+1. Install [Visual Studio Code](https://code.visualstudio.com/).
+2. Start VS Code.
+3. Open the **Extensions** view on the left.
+4. Search for **Python** and install the extension published by **Microsoft**.
+5. If VS Code asks you to select a Python interpreter, choose your installed Python 3 version.
+
+You may use another editor or IDE instead, as long as it allows you to open a terminal and run Python commands.
+
+### 4. Open the correct project folder
+
+1. In VS Code, select **File → Open Folder…**.
+2. Select the extracted BCC project folder.
+3. Confirm the selection.
+4. In the Explorer panel, check that `bcc`, `tests`, `docs` and `pyproject.toml` are visible directly in the project root.
+
+The structure should look similar to this:
+
+```text
+Bcc-Byte-Core-Coin-Demo-KryptoCoin/
+├── bcc/
+│   ├── __init__.py
+│   ├── blockchain.py
+│   └── cli.py
+├── docs/
+├── tests/
+├── pyproject.toml
+└── README.md
+```
+
+**Important:** Open the folder that directly contains `bcc`, `tests` and `pyproject.toml`. Do not open only its parent folder, the `bcc` subfolder or the ZIP archive itself.
+
+### 5. Open a terminal in the project folder
+
+In VS Code, select **Terminal → New Terminal**.
+
+On Windows, check that you are in the correct folder:
+
+```powershell
+Get-ChildItem
+```
+
+The output should include `bcc`, `tests`, `docs` and `pyproject.toml`. If not, use **File → Open Folder…** to open the correct project folder and create a new terminal.
+
+### 6. Run BCC
+
+Windows (PowerShell):
+```powershell
+py -3 -m bcc.cli demo
+```
+
+If the `py` command is unavailable:
+```powershell
+python -m bcc.cli demo
+```
+
+Linux:
+```bash
+python3 -m bcc.cli demo
+```
+
+The demo should mine two example blocks and display their hashes, nonces and the blockchain validation result.
+
+### 7. Run the tests
+
+Windows:
+```powershell
+py -3 -m unittest discover -s tests -v
+```
+
+Alternative:
+```powershell
+python -m unittest discover -s tests -v
+```
+
+Linux:
+```bash
+python3 -m unittest discover -s tests -v
+```
+
+The tests should finish without errors and report `OK`. Run each command separately and wait for it to finish before entering the next one.
+
+### Troubleshooting
+
+**Error: `ModuleNotFoundError: No module named 'bcc'`**
+
+The terminal is probably not in the project root. Run `Get-ChildItem` and check whether `bcc`, `tests` and `pyproject.toml` are visible. If not, open the extracted project folder containing those items in VS Code and create a new terminal.
+
+**Error: `ImportError: Start directory is not importable: 'tests'`**
+
+The `tests` folder cannot be found from the current working directory. Open the correct project root folder (see section 4) and run the test command again.
+
+**Error: `py` is not recognized**
+
+On Windows, use `python` instead. If that also fails, install Python from [python.org](https://www.python.org/downloads/) and restart VS Code.
