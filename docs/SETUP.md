@@ -13,7 +13,7 @@ This document explains what you need for BCC, how to download the project, open 
 - Windows oder Linux
 - Python **3.10 oder neuer**
 - Ein Editor bzw. eine Entwicklungsumgebung, die Python ausführen kann. **Visual Studio Code wird empfohlen**, ist aber nicht zwingend erforderlich.
-- Für den aktuellen Blockchain-Kern sind keine zusätzlichen Python-Pakete nötig.
+- Für die grafische Oberfläche wird Tkinter benötigt. Es ist bei den meisten Python-Installationen enthalten; auf manchen Linux-Systemen muss das Betriebssystempaket `python3-tk` separat installiert werden. Zusätzliche Python-Pakete benötigt BCC nicht.
 
 ### 1. Projekt herunterladen
 
@@ -87,7 +87,23 @@ Get-ChildItem
 
 In der Ausgabe müssen unter anderem `bcc`, `tests`, `docs` und `pyproject.toml` erscheinen. Falls nicht, öffne über **File → Open Folder…** den richtigen Projektordner und erstelle ein neues Terminal.
 
-### 6. BCC starten
+### 6. Grafische BCC-Anwendung starten
+
+Windows (PowerShell):
+```powershell
+py -3 -m bcc.cli gui
+```
+
+Linux:
+```bash
+python3 -m bcc.cli gui
+```
+
+Die Anwendung bietet Dashboard, Demo-Wallets, Transaktionen, Mining und einen Blockchain-Explorer. Beim Schließen wird der lokale Demo-Stand gespeichert. Die JSON-Datei liegt im Benutzerverzeichnis unter `.bcc_bytecore_demo/bcc_demo_data.json`.
+
+**Hinweis zu Linux:** Falls Tkinter fehlt, installiere das passende Systempaket, zum Beispiel `python3-tk` auf Debian/Ubuntu.
+
+### 7. Kommandozeilen-Demo starten
 
 Windows (PowerShell):
 ```powershell
@@ -106,7 +122,7 @@ python3 -m bcc.cli demo
 
 Die Demo sollte zwei Beispielblöcke minen und unter anderem Hashes, Nonces und das Ergebnis der Blockchain-Prüfung anzeigen.
 
-### 7. Tests ausführen
+### 8. Tests ausführen
 
 Windows:
 ```powershell
@@ -148,7 +164,7 @@ Verwende unter Windows stattdessen `python`. Wenn auch das nicht funktioniert, i
 - Windows or Linux
 - Python **3.10 or newer**
 - An editor or development environment capable of running Python. **Visual Studio Code is recommended**, but not required.
-- The current blockchain core does not require additional Python packages.
+- The graphical interface requires Tkinter. It is included with most Python installations; some Linux distributions require the separate system package `python3-tk`. BCC does not require additional Python packages.
 
 ### 1. Download the project
 
@@ -222,7 +238,23 @@ Get-ChildItem
 
 The output should include `bcc`, `tests`, `docs` and `pyproject.toml`. If not, use **File → Open Folder…** to open the correct project folder and create a new terminal.
 
-### 6. Run BCC
+### 6. Start the graphical BCC application
+
+Windows (PowerShell):
+```powershell
+py -3 -m bcc.cli gui
+```
+
+Linux:
+```bash
+python3 -m bcc.cli gui
+```
+
+The application includes a dashboard, demo wallets, transactions, mining and a blockchain explorer. The local demo state is saved when the application closes. The JSON file is stored in the user home directory under `.bcc_bytecore_demo/bcc_demo_data.json`.
+
+**Linux note:** If Tkinter is missing, install the matching system package, for example `python3-tk` on Debian/Ubuntu.
+
+### 7. Run the command-line demo
 
 Windows (PowerShell):
 ```powershell
@@ -241,7 +273,7 @@ python3 -m bcc.cli demo
 
 The demo should mine two example blocks and display their hashes, nonces and the blockchain validation result.
 
-### 7. Run the tests
+### 8. Run the tests
 
 Windows:
 ```powershell
